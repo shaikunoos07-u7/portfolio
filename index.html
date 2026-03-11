@@ -63,6 +63,11 @@ margin-top:10px;
 font-size:20px;
 }
 
+.badge{
+margin-top:8px;
+color:#94a3b8;
+}
+
 /* CONTAINER */
 
 .container{
@@ -245,6 +250,10 @@ background:#1d4ed8;
 Azure Data Engineer | Azure • Databricks • PySpark • ADF
 </p>
 
+<p class="badge">
+Delta Lake • Unity Catalog • Delta Live Tables • Auto Loader
+</p>
+
 </header>
 
 <div class="container">
@@ -254,7 +263,9 @@ Azure Data Engineer | Azure • Databricks • PySpark • ADF
 <h2>Profile Summary</h2>
 
 <p>
-Azure Data Engineer with 4.7+ years of experience building scalable cloud data platforms using Azure Data Factory, Databricks, PySpark, Synapse Analytics and ADLS Gen2. Experienced in designing Medallion Architecture and optimizing big data workloads using Delta Lake.
+
+Azure Data Engineer with 4.7+ years of experience designing scalable cloud data platforms using Azure Data Factory, Azure Databricks, PySpark, Synapse Analytics and ADLS Gen2. Expert in implementing Medallion Architecture and optimizing big data workloads using Delta Lake.
+
 </p>
 
 </section>
@@ -267,15 +278,17 @@ Azure Data Engineer with 4.7+ years of experience building scalable cloud data p
 
 <ul>
 
-<li>Designed enterprise Azure data platform using Medallion Architecture</li>
+<li>Designed enterprise Azure Data Platform using Medallion Architecture</li>
 
-<li>Built scalable ETL pipelines using Azure Data Factory and Databricks</li>
+<li>Developed scalable metadata-driven ETL pipelines using Azure Data Factory</li>
 
-<li>Processed large datasets using PySpark and Delta Lake</li>
+<li>Built distributed data processing pipelines using Azure Databricks and PySpark</li>
 
-<li>Implemented SCD Type 2 data modeling for healthcare analytics</li>
+<li>Implemented Delta Lake optimizations including Z-Ordering and Auto Optimize</li>
 
-<li>Delivered curated datasets powering business intelligence dashboards</li>
+<li>Implemented Slowly Changing Dimensions (SCD Type-2) using Delta Lake</li>
+
+<li>Delivered curated datasets powering enterprise BI dashboards</li>
 
 </ul>
 
@@ -318,6 +331,52 @@ Azure Data Engineer with 4.7+ years of experience building scalable cloud data p
 <i class="fa-solid fa-database"></i>
 <p>SQL</p>
 </div>
+
+<div class="tech" data-exp="3+ Years Experience">
+<i class="fa-solid fa-layer-group"></i>
+<p>Delta Lake</p>
+</div>
+
+<div class="tech" data-exp="2+ Years Experience">
+<i class="fa-solid fa-table"></i>
+<p>Delta Live Tables</p>
+</div>
+
+<div class="tech" data-exp="2+ Years Experience">
+<i class="fa-solid fa-shield-halved"></i>
+<p>Unity Catalog</p>
+</div>
+
+<div class="tech" data-exp="2+ Years Experience">
+<i class="fa-solid fa-stream"></i>
+<p>Auto Loader</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Advanced Databricks Engineering</h2>
+
+<div class="card">
+
+<ul>
+
+<li>Implemented Unity Catalog for centralized data governance</li>
+
+<li>Developed Delta Live Tables pipelines for automated transformations</li>
+
+<li>Built streaming ingestion pipelines using Auto Loader</li>
+
+<li>Optimized Delta tables using OPTIMIZE, Z-ORDER and VACUUM</li>
+
+<li>Implemented Medallion Data Lake Architecture</li>
+
+<li>Managed schema evolution and schema enforcement in Delta Lake</li>
+
+</ul>
 
 </div>
 
@@ -367,32 +426,54 @@ Azure Data Engineer with 4.7+ years of experience building scalable cloud data p
 </section>
 
 <section>
+<section>
 
 <h2>Data Pipeline</h2>
 
 <div class="pipeline">
 
+<!-- Bronze Layer -->
 <div class="pipe bronze">
-Bronze Layer
-<p>Raw Data</p>
+<h3>Bronze Layer</h3>
+<p><b>Raw Data</b></p>
+<ul>
+<li>Source: APIs, SQL DB, CSV/JSON files</li>
+<li>Format: Raw JSON, CSV, Parquet</li>
+<li>No transformation, direct ingestion</li>
+</ul>
 </div>
 
 <div class="arrow">→</div>
 
+<!-- Silver Layer -->
 <div class="pipe silver">
-Silver Layer
-<p>Transformation</p>
+<h3>Silver Layer</h3>
+<p><b>Transformed Data</b></p>
+<ul>
+<li>Standardized formats: Parquet/Delta</li>
+<li>Applied cleaning: null handling, deduplication</li>
+<li>Business logic applied: SCD Type 2 for historical tracking</li>
+<li>Validated schema</li>
+</ul>
 </div>
 
 <div class="arrow">→</div>
 
+<!-- Gold Layer -->
 <div class="pipe gold">
-Gold Layer
-<p>Analytics</p>
+<h3>Gold Layer</h3>
+<p><b>Analytics-ready Data</b></p>
+<ul>
+<li>Aggregated and summarized for BI dashboards</li>
+<li>Denormalized tables for reporting</li>
+<li>Optimized Delta tables with Z-Ordering and partitions</li>
+<li>Access controlled using Unity Catalog</li>
+</ul>
 </div>
 
 </div>
 
+</section>
 </section>
 
 <section>
@@ -413,6 +494,10 @@ Gold Layer
 
 <li>Optimized Delta Lake using partitioning and Z-Ordering</li>
 
+<li>Implemented Unity Catalog for secure governance</li>
+
+<li>Developed Delta Live Tables pipelines</li>
+
 </ul>
 
 </div>
@@ -425,9 +510,11 @@ Gold Layer
 
 <li>Architected Azure Data Lake using ADLS Gen2</li>
 
-<li>Implemented metadata driven ETL pipelines</li>
+<li>Built metadata driven ETL pipelines</li>
 
-<li>Built PySpark transformations for healthcare datasets</li>
+<li>Developed PySpark transformations</li>
+
+<li>Implemented SCD Type-2 using Delta Lake</li>
 
 <li>Designed dimensional models for analytics reporting</li>
 
@@ -482,9 +569,11 @@ Gold Layer
 <p>📞 +91 8985335321</p>
 
 <p>
+
 <a href="https://www.linkedin.com/in/unoos7" target="_blank">
 LinkedIn Profile
 </a>
+
 </p>
 
 <a href="resume.pdf" class="btn">Download Resume</a>
@@ -507,5 +596,4 @@ line_linked:{enable:true}
 </script>
 
 </body>
-
 </html>
