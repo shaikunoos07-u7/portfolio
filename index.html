@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shaik Unoos | Azure Data Engineer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:#e2e8f0;
+}
+
+/* PARTICLES */
+
+#particles-js{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* HERO */
+
+header{
+text-align:center;
+padding:90px 20px;
+}
+
+.profile{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid #38BDF8;
+margin-bottom:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+h1{
+font-size:42px;
+}
+
+.subtitle{
+color:#38BDF8;
+margin-top:10px;
+font-size:20px;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* SECTIONS */
+
+section{
+margin-bottom:70px;
+}
+
+h2{
+color:#38BDF8;
+margin-bottom:20px;
+border-bottom:3px solid #38BDF8;
+display:inline-block;
+padding-bottom:5px;
+}
+
+/* CARDS */
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:12px;
+margin-bottom:20px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* TECH STACK */
+
+.tech-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:25px;
+text-align:center;
+}
+
+.tech{
+background:#1e293b;
+padding:25px;
+border-radius:12px;
+position:relative;
+cursor:pointer;
+transition:0.3s;
+}
+
+.tech:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 10px 40px rgba(56,189,248,0.4);
+}
+
+.tech i{
+font-size:35px;
+color:#38BDF8;
+margin-bottom:10px;
+}
+
+/* TOOLTIP */
+
+.tech::after{
+content:attr(data-exp);
+position:absolute;
+bottom:-35px;
+left:50%;
+transform:translateX(-50%);
+background:#38BDF8;
+color:#0f172a;
+padding:6px 12px;
+border-radius:6px;
+font-size:13px;
+opacity:0;
+transition:0.3s;
+white-space:nowrap;
+}
+
+.tech:hover::after{
+opacity:1;
+}
+
+/* ARCHITECTURE */
+
+.architecture{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+align-items:center;
+text-align:center;
+}
+
+.arch-card{
+background:#1e293b;
+padding:20px;
+margin:10px;
+border-radius:12px;
+width:160px;
+transition:0.3s;
+}
+
+.arch-card:hover{
+transform:scale(1.08);
+box-shadow:0 10px 30px rgba(56,189,248,0.4);
+}
+
+.arrow{
+font-size:28px;
+color:#38BDF8;
+margin:10px;
+}
+
+/* PIPELINE */
+
+.pipeline{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.pipe{
+padding:20px;
+margin:10px;
+border-radius:10px;
+width:200px;
+text-align:center;
+}
+
+.bronze{background:#78350f;}
+.silver{background:#374151;}
+.gold{background:#92400e;}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.contact a{
+color:#38BDF8;
+text-decoration:none;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 28px;
+background:#2563eb;
+border-radius:30px;
+color:white;
+text-decoration:none;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+
+<img src="photo.jpg" class="profile">
+
+<h1>Shaik Unoos</h1>
+
+<p class="subtitle">
+Azure Data Engineer | Azure • Databricks • PySpark • ADF
+</p>
+
+</header>
+
+<div class="container">
+
+<section>
+
+<h2>Profile Summary</h2>
+
+<p>
+Azure Data Engineer with 4.7+ years of experience building scalable cloud data platforms using Azure Data Factory, Databricks, PySpark, Synapse Analytics and ADLS Gen2. Experienced in designing Medallion Architecture and optimizing big data workloads using Delta Lake.
+</p>
+
+</section>
+
+<section>
+
+<h2>Impact Highlights</h2>
+
+<div class="card">
+
+<ul>
+
+<li>Designed enterprise Azure data platform using Medallion Architecture</li>
+
+<li>Built scalable ETL pipelines using Azure Data Factory and Databricks</li>
+
+<li>Processed large datasets using PySpark and Delta Lake</li>
+
+<li>Implemented SCD Type 2 data modeling for healthcare analytics</li>
+
+<li>Delivered curated datasets powering business intelligence dashboards</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Technology Stack</h2>
+
+<div class="tech-grid">
+
+<div class="tech" data-exp="4+ Years Experience">
+<i class="fa-solid fa-cloud"></i>
+<p>Azure</p>
+</div>
+
+<div class="tech" data-exp="4+ Years Experience">
+<i class="fa-solid fa-gears"></i>
+<p>Azure Data Factory</p>
+</div>
+
+<div class="tech" data-exp="3+ Years Experience">
+<i class="fa-solid fa-bolt"></i>
+<p>Databricks</p>
+</div>
+
+<div class="tech" data-exp="3+ Years Experience">
+<i class="fa-brands fa-python"></i>
+<p>PySpark</p>
+</div>
+
+<div class="tech" data-exp="3+ Years Experience">
+<i class="fa-brands fa-python"></i>
+<p>Python</p>
+</div>
+
+<div class="tech" data-exp="4+ Years Experience">
+<i class="fa-solid fa-database"></i>
+<p>SQL</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Azure Data Platform Architecture</h2>
+
+<div class="architecture">
+
+<div class="arch-card">
+<h3>Sources</h3>
+<p>APIs<br>SQL DB<br>Files</p>
+</div>
+
+<div class="arrow">➜</div>
+
+<div class="arch-card">
+<h3>Ingestion</h3>
+<p>ADF</p>
+</div>
+
+<div class="arrow">➜</div>
+
+<div class="arch-card">
+<h3>Storage</h3>
+<p>ADLS<br>Delta</p>
+</div>
+
+<div class="arrow">➜</div>
+
+<div class="arch-card">
+<h3>Processing</h3>
+<p>Databricks</p>
+</div>
+
+<div class="arrow">➜</div>
+
+<div class="arch-card">
+<h3>Analytics</h3>
+<p>Synapse<br>Power BI</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Data Pipeline</h2>
+
+<div class="pipeline">
+
+<div class="pipe bronze">
+Bronze Layer
+<p>Raw Data</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="pipe silver">
+Silver Layer
+<p>Transformation</p>
+</div>
+
+<div class="arrow">→</div>
+
+<div class="pipe gold">
+Gold Layer
+<p>Analytics</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Enterprise Project Case Studies</h2>
+
+<div class="card">
+
+<h3>MGM Resorts – Azure Data Platform</h3>
+
+<ul>
+
+<li>Designed Medallion Architecture for scalable analytics</li>
+
+<li>Developed ETL pipelines using Azure Data Factory</li>
+
+<li>Processed datasets using Databricks and PySpark</li>
+
+<li>Optimized Delta Lake using partitioning and Z-Ordering</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Lakeside Community Hospital – Healthcare RCM Platform</h3>
+
+<ul>
+
+<li>Architected Azure Data Lake using ADLS Gen2</li>
+
+<li>Implemented metadata driven ETL pipelines</li>
+
+<li>Built PySpark transformations for healthcare datasets</li>
+
+<li>Designed dimensional models for analytics reporting</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Professional Experience</h2>
+
+<div class="card">
+
+<b>Azure Data Engineer — Cognizant</b>
+
+<p>Oct 2024 – Aug 2025</p>
+
+</div>
+
+<div class="card">
+
+<b>Data Engineer — Pentagon Global Solutions</b>
+
+<p>Feb 2021 – Oct 2024</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Certifications</h2>
+
+<ul>
+
+<li>Azure Data Engineer Associate (DP-203)</li>
+
+<li>Azure Administrator Associate (AZ-104)</li>
+
+</ul>
+
+</section>
+
+<section class="contact">
+
+<h2>Contact</h2>
+
+<p>📧 shaikunoos07@gmail.com</p>
+
+<p>📞 +91 8985335321</p>
+
+<p>
+<a href="https://www.linkedin.com/in/unoos7" target="_blank">
+LinkedIn Profile
+</a>
+</p>
+
+<a href="resume.pdf" class="btn">Download Resume</a>
+
+</section>
+
+</div>
+
+<script>
+
+particlesJS("particles-js",{
+particles:{
+number:{value:60},
+size:{value:3},
+move:{speed:2},
+line_linked:{enable:true}
+}
+});
+
+</script>
+
+</body>
+
+</html>
