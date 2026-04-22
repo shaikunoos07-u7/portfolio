@@ -1,599 +1,1601 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Shaik Unoos | Azure Data Engineer</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI;
-scroll-behavior:smooth;
+:root {
+  --azure: #0078d4;
+  --cyan: #00d4ff;
+  --electric: #00ffcc;
+  --deep: #020c1b;
+  --mid: #0a1628;
+  --surface: #0d1f35;
+  --card: #0f2540;
+  --text: #ccd6f6;
+  --dim: #8892b0;
+  --glow: rgba(0,212,255,0.15);
 }
 
-body{
-background:#0f172a;
-color:#e2e8f0;
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
 }
 
-/* PARTICLES */
-
-#particles-js{
-position:fixed;
-width:100%;
-height:100%;
-z-index:-1;
+/* ─── CUSTOM CURSOR ─── */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s;
+  box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan);
+}
+#cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(0,212,255,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease;
 }
 
-/* HERO */
-
-header{
-text-align:center;
-padding:90px 20px;
+/* ─── CANVAS BACKGROUND ─── */
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
 }
 
-.profile{
-width:170px;
-height:170px;
-border-radius:50%;
-object-fit:cover;
-border:5px solid #38BDF8;
-margin-bottom:20px;
-box-shadow:0 10px 40px rgba(0,0,0,0.5);
+/* ─── MAIN WRAPPER ─── */
+.wrapper { position: relative; z-index: 1; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; width: 100%;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: rgba(2,12,27,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,212,255,0.1);
+}
+.nav-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--cyan);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--cyan); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 60px 60px;
+  position: relative;
+  overflow: hidden;
 }
 
-h1{
-font-size:42px;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
 }
 
-.subtitle{
-color:#38BDF8;
-margin-top:10px;
-font-size:20px;
+.hero-left { }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid rgba(0,255,204,0.3);
+  border-radius: 100px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--electric);
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  background: rgba(0,255,204,0.05);
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.2s forwards;
+}
+.status-dot {
+  width: 8px; height: 8px;
+  background: var(--electric);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,255,204,0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(0,255,204,0); }
 }
 
-.badge{
-margin-top:8px;
-color:#94a3b8;
+.hero-name {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.4s forwards;
+}
+.hero-name .line1 { color: #fff; }
+.hero-name .line2 {
+  background: linear-gradient(90deg, var(--cyan), var(--electric));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* CONTAINER */
-
-.container{
-max-width:1100px;
-margin:auto;
-padding:40px 20px;
+.hero-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.6s forwards;
 }
 
-/* SECTIONS */
-
-section{
-margin-bottom:70px;
+.hero-desc {
+  color: var(--dim);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 24px;
+  max-width: 480px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.8s forwards;
 }
 
-h2{
-color:#38BDF8;
-margin-bottom:20px;
-border-bottom:3px solid #38BDF8;
-display:inline-block;
-padding-bottom:5px;
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 1s forwards;
+}
+.btn-primary {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--azure), var(--cyan));
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.1);
+  transition: left 0.3s;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,120,212,0.4); }
+
+.btn-secondary {
+  padding: 14px 32px;
+  background: transparent;
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 4px;
+  color: var(--cyan);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  background: rgba(0,212,255,0.05);
+  border-color: var(--cyan);
+  transform: translateY(-2px);
 }
 
-/* CARDS */
-
-.card{
-background:#1e293b;
-padding:25px;
-border-radius:12px;
-margin-bottom:20px;
-transition:0.3s;
+/* ─── HERO RIGHT: AVATAR + RINGS ─── */
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 1s 0.8s forwards;
 }
 
-.card:hover{
-transform:translateY(-10px);
-box-shadow:0 10px 40px rgba(0,0,0,0.5);
+.avatar-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
 }
 
-/* TECH STACK */
-
-.tech-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-gap:25px;
-text-align:center;
+.avatar-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 40px rgba(0,212,255,0.4), inset 0 0 40px rgba(0,212,255,0.1);
+}
+.avatar-initials {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azure), #00d4ff33);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 40px rgba(0,212,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 42px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
 }
 
-.tech{
-background:#1e293b;
-padding:25px;
-border-radius:12px;
-position:relative;
-cursor:pointer;
-transition:0.3s;
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid;
+  animation: spin linear infinite;
+}
+.ring-1 {
+  width: 240px; height: 240px;
+  border-color: rgba(0,212,255,0.3);
+  animation-duration: 8s;
+}
+.ring-2 {
+  width: 270px; height: 270px;
+  border-color: rgba(0,120,212,0.2);
+  animation-duration: 12s;
+  animation-direction: reverse;
+  border-style: dashed;
+}
+.ring-3 {
+  width: 300px; height: 300px;
+  border-color: rgba(0,255,204,0.1);
+  animation-duration: 20s;
 }
 
-.tech:hover{
-transform:translateY(-10px) scale(1.05);
-box-shadow:0 10px 40px rgba(56,189,248,0.4);
+.ring-dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--cyan);
+  border-radius: 50%;
+  top: -4px; left: 50%;
+  margin-left: -4px;
+  box-shadow: 0 0 10px var(--cyan);
 }
 
-.tech i{
-font-size:35px;
-color:#38BDF8;
-margin-bottom:10px;
+@keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--surface);
+  border-top: 1px solid rgba(0,212,255,0.1);
+  border-bottom: 1px solid rgba(0,212,255,0.1);
+  padding: 40px 60px;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+.stat {
+  text-align: center;
+  opacity: 0;
+  animation: fadeSlideUp 0.6s forwards;
+}
+.stat:nth-child(1) { animation-delay: 0.1s; }
+.stat:nth-child(2) { animation-delay: 0.2s; }
+.stat:nth-child(3) { animation-delay: 0.3s; }
+.stat:nth-child(4) { animation-delay: 0.4s; }
+.stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 42px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--cyan), var(--electric));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-top: 8px;
 }
 
-/* TOOLTIP */
-
-.tech::after{
-content:attr(data-exp);
-position:absolute;
-bottom:-35px;
-left:50%;
-transform:translateX(-50%);
-background:#38BDF8;
-color:#0f172a;
-padding:6px 12px;
-border-radius:6px;
-font-size:13px;
-opacity:0;
-transition:0.3s;
-white-space:nowrap;
+/* ─── SECTIONS ─── */
+.section {
+  padding: 100px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.tech:hover::after{
-opacity:1;
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 60px;
+}
+.section-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 3px;
+}
+.section-line {
+  width: 60px;
+  height: 1px;
+  background: var(--cyan);
+}
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
 }
 
-/* ARCHITECTURE */
-
-.architecture{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-align-items:center;
-text-align:center;
+/* ─── TECH GRID ─── */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
 }
 
-.arch-card{
-background:#1e293b;
-padding:20px;
-margin:10px;
-border-radius:12px;
-width:160px;
-transition:0.3s;
+.tech-card {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 8px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.tech-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tech-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tech-card:hover {
+  border-color: rgba(0,212,255,0.4);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(0,212,255,0.1);
+}
+.tech-card:hover::before { opacity: 1; }
+
+.tech-icon {
+  font-size: 32px;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(0,212,255,0.5));
+}
+.tech-name {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.tech-exp {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  margin-top: 6px;
+  opacity: 0.7;
+}
+.tech-bar {
+  height: 2px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.tech-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--azure), var(--cyan));
+  border-radius: 2px;
+  width: 0;
+  transition: width 1s ease 0.3s;
+}
+.tech-card.visible .tech-bar-fill { width: var(--fill); }
+
+/* ─── MEDALLION PIPELINE ─── */
+.pipeline-viz {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 16px;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+}
+.pipeline-viz::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
 }
 
-.arch-card:hover{
-transform:scale(1.08);
-box-shadow:0 10px 30px rgba(56,189,248,0.4);
+.pipeline-layers {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr 60px 1fr;
+  align-items: stretch;
+  gap: 0;
 }
 
-.arrow{
-font-size:28px;
-color:#38BDF8;
-margin:10px;
+.layer {
+  border-radius: 12px;
+  padding: 30px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.layer:hover { transform: scale(1.02); }
+
+.layer-bronze {
+  background: linear-gradient(135deg, rgba(120,53,15,0.4), rgba(217,119,6,0.2));
+  border: 1px solid rgba(217,119,6,0.3);
+}
+.layer-silver {
+  background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(51,65,85,0.4));
+  border: 1px solid rgba(148,163,184,0.3);
+}
+.layer-gold {
+  background: linear-gradient(135deg, rgba(120,53,15,0.4), rgba(251,191,36,0.2));
+  border: 1px solid rgba(251,191,36,0.3);
 }
 
-/* PIPELINE */
+.layer-badge {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.bronze-txt { color: #f59e0b; }
+.silver-txt { color: #cbd5e1; }
+.gold-txt { color: #fbbf24; }
 
-.pipeline{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-align-items:center;
+.layer-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
 }
 
-.pipe{
-padding:20px;
-margin:10px;
-border-radius:10px;
-width:200px;
-text-align:center;
+.layer-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.layer-items li {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+.layer-items li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
 }
 
-.bronze{background:#78350f;}
-.silver{background:#374151;}
-.gold{background:#92400e;}
-
-/* CONTACT */
-
-.contact{
-text-align:center;
+.pipeline-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.flow-line {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--azure), var(--cyan));
+  position: relative;
+  overflow: visible;
+}
+.flow-dot {
+  width: 10px; height: 10px;
+  background: var(--cyan);
+  border-radius: 50%;
+  position: absolute;
+  top: -4px;
+  box-shadow: 0 0 10px var(--cyan);
+  animation: flowDot 2s linear infinite;
+}
+@keyframes flowDot {
+  0% { left: -5px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: calc(100% + 5px); opacity: 0; }
 }
 
-.contact a{
-color:#38BDF8;
-text-decoration:none;
+/* ─── ARCHITECTURE ─── */
+.arch-viz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 20px 0;
 }
 
-.btn{
-display:inline-block;
-margin-top:20px;
-padding:12px 28px;
-background:#2563eb;
-border-radius:30px;
-color:white;
-text-decoration:none;
+.arch-node {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  min-width: 140px;
+  transition: all 0.3s;
+  position: relative;
+  flex-shrink: 0;
+}
+.arch-node:hover {
+  border-color: var(--cyan);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(0,212,255,0.15);
+}
+.arch-icon {
+  font-size: 28px;
+  color: var(--cyan);
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));
+}
+.arch-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.arch-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+.arch-connector {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  position: relative;
+}
+.arch-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--azure), var(--cyan));
+}
+.arch-arrow {
+  position: absolute;
+  right: -4px;
+  color: var(--cyan);
+  font-size: 12px;
 }
 
-.btn:hover{
-background:#1d4ed8;
+/* ─── PROJECT CARDS ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
+.project-card {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 16px;
+  padding: 36px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.project-card.visible { opacity: 1; transform: translateY(0); }
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--azure), var(--cyan), var(--electric));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.project-card:hover {
+  border-color: rgba(0,212,255,0.25);
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,212,255,0.08);
+}
+.project-card:hover::before { transform: scaleX(1); }
+
+.project-icon {
+  width: 50px; height: 50px;
+  background: rgba(0,120,212,0.15);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--cyan);
+  margin-bottom: 20px;
+}
+.project-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.project-org {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.project-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.project-items li {
+  font-size: 13px;
+  color: var(--dim);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.6;
+}
+.project-items li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.tag {
+  padding: 4px 12px;
+  background: rgba(0,120,212,0.15);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 100px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+/* ─── EXPERIENCE TIMELINE ─── */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan), transparent);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 50px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.6s;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+
+.tl-dot {
+  position: absolute;
+  left: -46px; top: 6px;
+  width: 12px; height: 12px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--cyan);
+}
+.tl-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.3);
+  animation: ping 2s infinite;
+}
+@keyframes ping { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+
+.tl-content {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 12px;
+  padding: 28px;
+  transition: border-color 0.3s;
+}
+.tl-content:hover { border-color: rgba(0,212,255,0.25); }
+
+.tl-role {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.tl-company {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.tl-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+
+/* ─── CERTS ─── */
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.cert-card {
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.cert-card.visible { opacity: 1; transform: translateY(0); }
+.cert-card:hover {
+  border-color: var(--azure);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0,120,212,0.2);
+}
+.cert-badge {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--azure), rgba(0,212,255,0.5));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.cert-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.cert-issuer {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.cert-code {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  margin-top: 4px;
+}
+
+/* ─── CONTACT ─── */
+.contact-section {
+  background: linear-gradient(135deg, rgba(0,120,212,0.05), rgba(0,212,255,0.03));
+  border-top: 1px solid rgba(0,212,255,0.1);
+  border-bottom: 1px solid rgba(0,212,255,0.1);
+  padding: 100px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,120,212,0.15), transparent 60%);
+}
+.contact-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  position: relative;
+}
+.contact-heading {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 16px;
+  position: relative;
+}
+.contact-heading span {
+  background: linear-gradient(90deg, var(--cyan), var(--electric));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.contact-sub {
+  color: var(--dim);
+  font-size: 16px;
+  max-width: 500px;
+  margin: 0 auto 50px;
+  position: relative;
+}
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  margin-bottom: 40px;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--card);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s;
+  cursor: none;
+}
+.contact-link:hover {
+  border-color: var(--cyan);
+  background: rgba(0,212,255,0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.contact-link i { color: var(--cyan); font-size: 18px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--mid);
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0,212,255,0.05);
+}
+.footer-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--dim);
+}
+.footer-copy {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── SCANLINE OVERLAY ─── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.015) 2px,
+    rgba(0,0,0,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+  .hero-right { order: -1; }
+  .hero-desc { margin: 24px auto 0; }
+  .hero-ctas { justify-content: center; }
+  .section { padding: 60px 24px; }
+  .stats-bar { padding: 30px 24px; gap: 40px; }
+  .pipeline-layers { grid-template-columns: 1fr; }
+  .pipeline-arrow { display: none; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .contact-section { padding: 60px 24px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  .arch-viz { justify-content: flex-start; }
+}
 </style>
-
 </head>
-
 <body>
 
-<div id="particles-js"></div>
+<div class="scanlines"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
 
-<header>
+<div class="wrapper">
 
-<img src="photo.jpg" class="profile">
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SU // Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<h1>Shaik Unoos</h1>
-
-<p class="subtitle">
-Azure Data Engineer | Azure • Databricks • PySpark • ADF
-</p>
-
-<p class="badge">
-Delta Lake • Unity Catalog • Delta Live Tables • Auto Loader
-</p>
-
+<!-- HERO -->
+<header class="hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-name">
+        <div class="line1">Shaik</div>
+        <div class="line2">Unoos</div>
+      </h1>
+      <p class="hero-title">Azure Data Engineer · 5+ Years</p>
+      <p class="hero-desc">
+        Designing scalable cloud data platforms on Azure. Expert in Medallion Architecture, Delta Lake, and enterprise-grade ETL pipelines that transform raw data into business intelligence.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Get In Touch</a>
+        <a href="resume.pdf" class="btn-secondary">Download CV</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="avatar-container">
+        <div class="ring ring-1"><div class="ring-dot"></div></div>
+        <div class="ring ring-2"><div class="ring-dot"></div></div>
+        <div class="ring ring-3"><div class="ring-dot"></div></div>
+        <img src="photo.jpg" class="avatar-img" alt="Shaik Unoos">
+      </div>
+    </div>
+  </div>
 </header>
 
-<div class="container">
-
-<section>
-
-<h2>Profile Summary</h2>
-
-<p>
-
-Azure Data Engineer with 4.7+ years of experience designing scalable cloud data platforms using Azure Data Factory, Azure Databricks, PySpark, Synapse Analytics and ADLS Gen2. Expert in implementing Medallion Architecture and optimizing big data workloads using Delta Lake.
-
-</p>
-
-</section>
-
-<section>
-
-<h2>Impact Highlights</h2>
-
-<div class="card">
-
-<ul>
-
-<li>Designed enterprise Azure Data Platform using Medallion Architecture</li>
-
-<li>Developed scalable metadata-driven ETL pipelines using Azure Data Factory</li>
-
-<li>Built distributed data processing pipelines using Azure Databricks and PySpark</li>
-
-<li>Implemented Delta Lake optimizations including Z-Ordering and Auto Optimize</li>
-
-<li>Implemented Slowly Changing Dimensions (SCD Type-2) using Delta Lake</li>
-
-<li>Delivered curated datasets powering enterprise BI dashboards</li>
-
-</ul>
-
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num" data-target="5">0</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="2">0</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="10">0</div>
+    <div class="stat-label">Technologies</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="3">0</div>
+    <div class="stat-label">Cloud Platforms</div>
+  </div>
 </div>
 
-</section>
-
-<section>
-
-<h2>Technology Stack</h2>
-
-<div class="tech-grid">
-
-<div class="tech" data-exp="4+ Years Experience">
-<i class="fa-solid fa-cloud"></i>
-<p>Azure</p>
+<!-- TECH STACK -->
+<div class="section" id="stack">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">Technology Stack</h2>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card" style="--fill:100%">
+      <i class="fa-solid fa-cloud tech-icon"></i>
+      <div class="tech-name">Microsoft Azure</div>
+      <div class="tech-exp">5 Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:85%">
+      <i class="fa-solid fa-gears tech-icon"></i>
+      <div class="tech-name">Azure Data Factory</div>
+      <div class="tech-exp">4+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:75%">
+      <i class="fa-solid fa-bolt tech-icon"></i>
+      <div class="tech-name">Databricks</div>
+      <div class="tech-exp">3+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:75%">
+      <i class="fa-brands fa-python tech-icon"></i>
+      <div class="tech-name">PySpark</div>
+      <div class="tech-exp">3+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:75%">
+      <i class="fa-brands fa-python tech-icon"></i>
+      <div class="tech-name">Python</div>
+      <div class="tech-exp">3+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:85%">
+      <i class="fa-solid fa-database tech-icon"></i>
+      <div class="tech-name">SQL</div>
+      <div class="tech-exp">4+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:70%">
+      <i class="fa-solid fa-layer-group tech-icon"></i>
+      <div class="tech-name">Delta Lake</div>
+      <div class="tech-exp">3+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:55%">
+      <i class="fa-solid fa-table tech-icon"></i>
+      <div class="tech-name">Delta Live Tables</div>
+      <div class="tech-exp">2+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:55%">
+      <i class="fa-solid fa-shield-halved tech-icon"></i>
+      <div class="tech-name">Unity Catalog</div>
+      <div class="tech-exp">2+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:55%">
+      <i class="fa-solid fa-stream tech-icon"></i>
+      <div class="tech-name">Auto Loader</div>
+      <div class="tech-exp">2+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+  </div>
 </div>
 
-<div class="tech" data-exp="4+ Years Experience">
-<i class="fa-solid fa-gears"></i>
-<p>Azure Data Factory</p>
+<!-- ARCHITECTURE -->
+<div style="background: var(--surface); border-top: 1px solid rgba(0,212,255,0.06); border-bottom: 1px solid rgba(0,212,255,0.06);">
+  <div class="section">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <div class="section-line"></div>
+      <h2 class="section-title">Azure Platform Architecture</h2>
+    </div>
+    <div class="arch-viz reveal">
+      <div class="arch-node">
+        <div class="arch-icon"><i class="fa-solid fa-database"></i></div>
+        <div class="arch-label">Sources</div>
+        <div class="arch-sub">APIs<br>SQL DB<br>Files</div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-line"></div>
+        <div class="arch-arrow">▸</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-icon"><i class="fa-solid fa-gears"></i></div>
+        <div class="arch-label">Ingestion</div>
+        <div class="arch-sub">ADF<br>Auto Loader</div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-line"></div>
+        <div class="arch-arrow">▸</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-icon"><i class="fa-solid fa-hard-drive"></i></div>
+        <div class="arch-label">Storage</div>
+        <div class="arch-sub">ADLS Gen2<br>Delta Lake</div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-line"></div>
+        <div class="arch-arrow">▸</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="arch-label">Processing</div>
+        <div class="arch-sub">Databricks<br>PySpark</div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-line"></div>
+        <div class="arch-arrow">▸</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-icon"><i class="fa-solid fa-chart-bar"></i></div>
+        <div class="arch-label">Analytics</div>
+        <div class="arch-sub">Synapse<br>Power BI</div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="tech" data-exp="3+ Years Experience">
-<i class="fa-solid fa-bolt"></i>
-<p>Databricks</p>
+<!-- PIPELINE -->
+<div class="section" id="pipeline">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">Medallion Data Pipeline</h2>
+  </div>
+  <div class="pipeline-viz reveal">
+    <div class="pipeline-layers">
+      <div class="layer layer-bronze">
+        <div class="layer-badge bronze-txt">Bronze Layer</div>
+        <div class="layer-title">Raw Ingestion</div>
+        <ul class="layer-items">
+          <li>APIs, SQL DB, CSV/JSON Files</li>
+          <li>Raw JSON, CSV, Parquet formats</li>
+          <li>No transformation applied</li>
+          <li>Direct source ingestion via ADF</li>
+        </ul>
+      </div>
+      <div class="pipeline-arrow">
+        <div class="flow-line"><div class="flow-dot"></div></div>
+      </div>
+      <div class="layer layer-silver">
+        <div class="layer-badge silver-txt">Silver Layer</div>
+        <div class="layer-title">Transformed Data</div>
+        <ul class="layer-items">
+          <li>Standardized Parquet / Delta</li>
+          <li>Null handling & deduplication</li>
+          <li>SCD Type-2 historical tracking</li>
+          <li>Schema validation enforced</li>
+        </ul>
+      </div>
+      <div class="pipeline-arrow">
+        <div class="flow-line"><div class="flow-dot" style="animation-delay:0.7s"></div></div>
+      </div>
+      <div class="layer layer-gold">
+        <div class="layer-badge gold-txt">Gold Layer</div>
+        <div class="layer-title">Analytics Ready</div>
+        <ul class="layer-items">
+          <li>Aggregated BI-ready datasets</li>
+          <li>Denormalized reporting tables</li>
+          <li>Z-Ordering & partitioned Delta</li>
+          <li>Unity Catalog access control</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="tech" data-exp="3+ Years Experience">
-<i class="fa-brands fa-python"></i>
-<p>PySpark</p>
+<!-- PROJECTS -->
+<div style="background: var(--surface); border-top: 1px solid rgba(0,212,255,0.06); border-bottom: 1px solid rgba(0,212,255,0.06);">
+  <div class="section" id="projects">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <div class="section-line"></div>
+      <h2 class="section-title">Enterprise Case Studies</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-dice"></i></div>
+        <div class="project-title">MGM Resorts</div>
+        <div class="project-org">Azure Data Platform</div>
+        <ul class="project-items">
+          <li>Designed Medallion Architecture for scalable enterprise analytics</li>
+          <li>Developed ETL pipelines using Azure Data Factory</li>
+          <li>Processed large-scale datasets with Databricks & PySpark</li>
+          <li>Optimized Delta Lake using partitioning and Z-Ordering</li>
+          <li>Implemented Unity Catalog for secure data governance</li>
+          <li>Developed Delta Live Tables transformation pipelines</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Databricks</span>
+          <span class="tag">ADF</span>
+          <span class="tag">Delta Lake</span>
+          <span class="tag">Unity Catalog</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-hospital"></i></div>
+        <div class="project-title">Lakeside Hospital</div>
+        <div class="project-org">Healthcare RCM Platform</div>
+        <ul class="project-items">
+          <li>Architected Azure Data Lake on ADLS Gen2</li>
+          <li>Built metadata-driven ETL pipelines for clinical data</li>
+          <li>Developed PySpark transformations for complex datasets</li>
+          <li>Implemented SCD Type-2 using Delta Lake for history</li>
+          <li>Designed dimensional models for analytics reporting</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">ADLS Gen2</span>
+          <span class="tag">PySpark</span>
+          <span class="tag">SCD Type-2</span>
+          <span class="tag">Synapse</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="tech" data-exp="3+ Years Experience">
-<i class="fa-brands fa-python"></i>
-<p>Python</p>
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">Professional Journey</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-role">Azure Data Engineer</div>
+        <div class="tl-company">Cognizant Technology Solutions</div>
+        <div class="tl-period">Oct 2024 — Aug 2025 · 10 months</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-role">Data Engineer</div>
+        <div class="tl-company">Pentagon Global Solutions</div>
+        <div class="tl-period">Feb 2021 — Oct 2024 · 3 years 8 months</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-role">Engineer</div>
+        <div class="tl-company">Quess Corp</div>
+        <div class="tl-period">Aug 2020 — Jan 2021 · 6 months</div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="tech" data-exp="4+ Years Experience">
-<i class="fa-solid fa-database"></i>
-<p>SQL</p>
+<!-- CERTIFICATIONS -->
+<div style="background: var(--surface); border-top: 1px solid rgba(0,212,255,0.06); border-bottom: 1px solid rgba(0,212,255,0.06);">
+  <div class="section">
+    <div class="section-header reveal">
+      <span class="section-num">06</span>
+      <div class="section-line"></div>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge">☁️</div>
+        <div>
+          <div class="cert-name">Azure Data Engineer Associate</div>
+          <div class="cert-issuer">Microsoft · Azure</div>
+          <div class="cert-code">DP-203</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🔧</div>
+        <div>
+          <div class="cert-name">Azure Administrator Associate</div>
+          <div class="cert-issuer">Microsoft · Azure</div>
+          <div class="cert-code">AZ-104</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="tech" data-exp="3+ Years Experience">
-<i class="fa-solid fa-layer-group"></i>
-<p>Delta Lake</p>
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-eyebrow">Let's connect</div>
+  <h2 class="contact-heading">Build something <span>incredible</span></h2>
+  <p class="contact-sub">Open to Azure Data Engineer roles and cloud data platform projects. Let's engineer the future.</p>
+  <div class="contact-links">
+    <a href="mailto:shaik.unoos97@gmail.com" class="contact-link">
+      <i class="fa-solid fa-envelope"></i>
+      shaik.unoos97@gmail.com
+    </a>
+    <a href="tel:+918686877343" class="contact-link">
+      <i class="fa-solid fa-phone"></i>
+      +91 86868 77343
+    </a>
+    <a href="https://www.linkedin.com/in/unoos7" target="_blank" class="contact-link">
+      <i class="fa-brands fa-linkedin"></i>
+      linkedin.com/in/unoos7
+    </a>
+  </div>
+  <a href="resume.pdf" class="btn-primary">Download Resume</a>
 </div>
 
-<div class="tech" data-exp="2+ Years Experience">
-<i class="fa-solid fa-table"></i>
-<p>Delta Live Tables</p>
-</div>
-
-<div class="tech" data-exp="2+ Years Experience">
-<i class="fa-solid fa-shield-halved"></i>
-<p>Unity Catalog</p>
-</div>
-
-<div class="tech" data-exp="2+ Years Experience">
-<i class="fa-solid fa-stream"></i>
-<p>Auto Loader</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Advanced Databricks Engineering</h2>
-
-<div class="card">
-
-<ul>
-
-<li>Implemented Unity Catalog for centralized data governance</li>
-
-<li>Developed Delta Live Tables pipelines for automated transformations</li>
-
-<li>Built streaming ingestion pipelines using Auto Loader</li>
-
-<li>Optimized Delta tables using OPTIMIZE, Z-ORDER and VACUUM</li>
-
-<li>Implemented Medallion Data Lake Architecture</li>
-
-<li>Managed schema evolution and schema enforcement in Delta Lake</li>
-
-</ul>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Azure Data Platform Architecture</h2>
-
-<div class="architecture">
-
-<div class="arch-card">
-<h3>Sources</h3>
-<p>APIs<br>SQL DB<br>Files</p>
-</div>
-
-<div class="arrow">➜</div>
-
-<div class="arch-card">
-<h3>Ingestion</h3>
-<p>ADF</p>
-</div>
-
-<div class="arrow">➜</div>
-
-<div class="arch-card">
-<h3>Storage</h3>
-<p>ADLS<br>Delta</p>
-</div>
-
-<div class="arrow">➜</div>
-
-<div class="arch-card">
-<h3>Processing</h3>
-<p>Databricks</p>
-</div>
-
-<div class="arrow">➜</div>
-
-<div class="arch-card">
-<h3>Analytics</h3>
-<p>Synapse<br>Power BI</p>
-</div>
-
-</div>
-
-</section>
-
-<section>
-<section>
-
-<h2>Data Pipeline</h2>
-
-<div class="pipeline">
-
-<!-- Bronze Layer -->
-<div class="pipe bronze">
-<h3>Bronze Layer</h3>
-<p><b>Raw Data</b></p>
-<ul>
-<li>Source: APIs, SQL DB, CSV/JSON files</li>
-<li>Format: Raw JSON, CSV, Parquet</li>
-<li>No transformation, direct ingestion</li>
-</ul>
-</div>
-
-<div class="arrow">→</div>
-
-<!-- Silver Layer -->
-<div class="pipe silver">
-<h3>Silver Layer</h3>
-<p><b>Transformed Data</b></p>
-<ul>
-<li>Standardized formats: Parquet/Delta</li>
-<li>Applied cleaning: null handling, deduplication</li>
-<li>Business logic applied: SCD Type 2 for historical tracking</li>
-<li>Validated schema</li>
-</ul>
-</div>
-
-<div class="arrow">→</div>
-
-<!-- Gold Layer -->
-<div class="pipe gold">
-<h3>Gold Layer</h3>
-<p><b>Analytics-ready Data</b></p>
-<ul>
-<li>Aggregated and summarized for BI dashboards</li>
-<li>Denormalized tables for reporting</li>
-<li>Optimized Delta tables with Z-Ordering and partitions</li>
-<li>Access controlled using Unity Catalog</li>
-</ul>
-</div>
-
-</div>
-
-</section>
-</section>
-
-<section>
-
-<h2>Enterprise Project Case Studies</h2>
-
-<div class="card">
-
-<h3>MGM Resorts – Azure Data Platform</h3>
-
-<ul>
-
-<li>Designed Medallion Architecture for scalable analytics</li>
-
-<li>Developed ETL pipelines using Azure Data Factory</li>
-
-<li>Processed datasets using Databricks and PySpark</li>
-
-<li>Optimized Delta Lake using partitioning and Z-Ordering</li>
-
-<li>Implemented Unity Catalog for secure governance</li>
-
-<li>Developed Delta Live Tables pipelines</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>Lakeside Community Hospital – Healthcare RCM Platform</h3>
-
-<ul>
-
-<li>Architected Azure Data Lake using ADLS Gen2</li>
-
-<li>Built metadata driven ETL pipelines</li>
-
-<li>Developed PySpark transformations</li>
-
-<li>Implemented SCD Type-2 using Delta Lake</li>
-
-<li>Designed dimensional models for analytics reporting</li>
-
-</ul>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Professional Experience</h2>
-
-<div class="card">
-
-<b>Azure Data Engineer — Cognizant</b>
-
-<p>Oct 2024 – Aug 2025</p>
-
-</div>
-
-<div class="card">
-
-<b>Data Engineer — Pentagon Global Solutions</b>
-
-<p>Feb 2021 – Oct 2024</p>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Certifications</h2>
-
-<ul>
-
-<li>Azure Data Engineer Associate (DP-203)</li>
-
-<li>Azure Administrator Associate (AZ-104)</li>
-
-</ul>
-
-</section>
-
-<section class="contact">
-
-<h2>Contact</h2>
-
-<p>📧 shaikunoos07@gmail.com</p>
-
-<p>📞 +91 8985335321</p>
-
-<p>
-
-<a href="https://www.linkedin.com/in/unoos7" target="_blank">
-LinkedIn Profile
-</a>
-
-</p>
-
-<a href="resume.pdf" class="btn">Download Resume</a>
-
-</section>
-
-</div>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shaik Unoos // Azure Data Engineer</div>
+  <div class="footer-copy">© 2025 · Built with precision</div>
+</footer>
+
+</div><!-- /wrapper -->
 
 <script>
+// ─── CANVAS NEURAL NETWORK BACKGROUND ───
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, nodes = [], mouse = { x: -9999, y: -9999 };
 
-particlesJS("particles-js",{
-particles:{
-number:{value:60},
-size:{value:3},
-move:{speed:2},
-line_linked:{enable:true}
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
 }
+resize();
+window.addEventListener('resize', () => { resize(); initNodes(); });
+
+function initNodes() {
+  nodes = [];
+  const count = Math.floor((W * H) / 18000);
+  for (let i = 0; i < count; i++) {
+    nodes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.5 + 0.5,
+      pulse: Math.random() * Math.PI * 2
+    });
+  }
+}
+initNodes();
+
+function drawBg() {
+  ctx.clearRect(0, 0, W, H);
+  const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
+  grad.addColorStop(0, 'rgba(0,20,50,0.95)');
+  grad.addColorStop(1, 'rgba(2,12,27,1)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  const t = Date.now() * 0.001;
+
+  nodes.forEach(n => {
+    n.x += n.vx; n.y += n.vy;
+    n.pulse += 0.02;
+    if (n.x < 0 || n.x > W) n.vx *= -1;
+    if (n.y < 0 || n.y > H) n.vy *= -1;
+
+    // Mouse attraction
+    const dx = mouse.x - n.x, dy = mouse.y - n.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 150) {
+      n.x += dx * 0.005;
+      n.y += dy * 0.005;
+    }
+  });
+
+  // Draw connections
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i+1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 120) {
+        const alpha = (1 - d/120) * 0.25;
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0,120,212,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw nodes
+  nodes.forEach(n => {
+    const glow = (Math.sin(n.pulse) + 1) * 0.5;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(0,212,255,${0.3 + glow * 0.4})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+// ─── CUSTOM CURSOR ───
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let cx = 0, cy = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+
+function animCursor() {
+  cur.style.left = (cx - 6) + 'px';
+  cur.style.top = (cy - 6) + 'px';
+  rx += (cx - rx) * 0.12;
+  ry += (cy - ry) * 0.12;
+  ring.style.left = (rx - 20) + 'px';
+  ring.style.top = (ry - 20) + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+document.querySelectorAll('a,button,.tech-card,.arch-node,.project-card,.cert-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.5)'; ring.style.borderColor = 'rgba(0,212,255,0.8)'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; ring.style.borderColor = 'rgba(0,212,255,0.5)'; });
 });
 
-</script>
+// ─── COUNTER ANIMATION ───
+function animateCounter(el, target) {
+  let start = 0;
+  const dur = 1500;
+  const step = t => {
+    start += t;
+    const progress = Math.min(start / dur, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target) + '+';
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target + '+';
+  };
+  requestAnimationFrame(step);
+}
 
+// ─── INTERSECTION OBSERVER ───
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+
+      // Counter
+      if (entry.target.dataset.target) {
+        animateCounter(entry.target, parseInt(entry.target.dataset.target));
+      }
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .tech-card, .project-card, .cert-card, .tl-item, .stat [data-target]').forEach(el => io.observe(el));
+
+// Stagger tech cards
+document.querySelectorAll('.tech-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.06) + 's';
+});
+
+// Stagger project cards
+document.querySelectorAll('.project-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.15) + 's';
+});
+
+document.querySelectorAll('.cert-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+});
+
+document.querySelectorAll('.tl-item').forEach((item, i) => {
+  item.style.transitionDelay = (i * 0.15) + 's';
+});
+</script>
 </body>
 </html>
