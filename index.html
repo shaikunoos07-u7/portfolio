@@ -281,26 +281,6 @@ nav {
   border: 3px solid var(--cyan);
   box-shadow: 0 0 40px rgba(0,212,255,0.4), inset 0 0 40px rgba(0,212,255,0.1);
 }
-.avatar-initials {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--azure), #00d4ff33);
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  border: 3px solid var(--cyan);
-  box-shadow: 0 0 40px rgba(0,212,255,0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Orbitron', monospace;
-  font-size: 42px;
-  font-weight: 900;
-  color: #fff;
-  letter-spacing: 2px;
-}
 
 .ring {
   position: absolute;
@@ -669,7 +649,7 @@ nav {
 /* ─── PROJECT CARDS ─── */
 .projects-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
@@ -677,12 +657,14 @@ nav {
   background: var(--card);
   border: 1px solid rgba(0,212,255,0.08);
   border-radius: 16px;
-  padding: 36px;
+  padding: 32px 28px;
   transition: all 0.4s;
   position: relative;
   overflow: hidden;
   opacity: 0;
   transform: translateY(30px);
+  display: flex;
+  flex-direction: column;
 }
 .project-card.visible { opacity: 1; transform: translateY(0); }
 .project-card::before {
@@ -735,6 +717,7 @@ nav {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex-grow: 1;
 }
 .project-items li {
   font-size: 13px;
@@ -754,7 +737,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 .tag {
   padding: 4px 12px;
@@ -1026,6 +1009,10 @@ footer {
 }
 
 /* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 900px) {
   nav { padding: 16px 24px; }
   .nav-links { display: none; }
@@ -1080,9 +1067,9 @@ footer {
         <div class="line1">Shaik</div>
         <div class="line2">Unoos</div>
       </h1>
-      <p class="hero-title">Azure Data Engineer · 5+ Years</p>
+      <p class="hero-title">Azure Data Engineer · 6 Years</p>
       <p class="hero-desc">
-        Designing scalable cloud data platforms on Azure. Expert in Medallion Architecture, Delta Lake, and enterprise-grade ETL pipelines that transform raw data into business intelligence.
+        Designing scalable cloud data platforms on Azure. Expert in Medallion Architecture, Delta Lake, Unity Catalog, and high-throughput Databricks streaming pipelines that transform raw data into real-time intelligence.
       </p>
       <div class="hero-ctas">
         <a href="#contact" class="btn-primary">Get In Touch</a>
@@ -1103,7 +1090,7 @@ footer {
 <!-- STATS -->
 <div class="stats-bar">
   <div class="stat">
-    <div class="stat-num" data-target="5">0</div>
+    <div class="stat-num" data-target="6">0</div>
     <div class="stat-label">Years Experience</div>
   </div>
   <div class="stat">
@@ -1131,7 +1118,7 @@ footer {
     <div class="tech-card" style="--fill:100%">
       <i class="fa-solid fa-cloud tech-icon"></i>
       <div class="tech-name">Microsoft Azure</div>
-      <div class="tech-exp">5 Years</div>
+      <div class="tech-exp">6 Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
     <div class="tech-card" style="--fill:85%">
@@ -1140,52 +1127,52 @@ footer {
       <div class="tech-exp">4+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
-    <div class="tech-card" style="--fill:75%">
+    <div class="tech-card" style="--fill:85%">
       <i class="fa-solid fa-bolt tech-icon"></i>
       <div class="tech-name">Databricks</div>
-      <div class="tech-exp">3+ Years</div>
+      <div class="tech-exp">4+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
-    <div class="tech-card" style="--fill:75%">
+    <div class="tech-card" style="--fill:85%">
       <i class="fa-brands fa-python tech-icon"></i>
       <div class="tech-name">PySpark</div>
-      <div class="tech-exp">3+ Years</div>
+      <div class="tech-exp">4+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
-    <div class="tech-card" style="--fill:75%">
+    <div class="tech-card" style="--fill:80%">
       <i class="fa-brands fa-python tech-icon"></i>
       <div class="tech-name">Python</div>
-      <div class="tech-exp">3+ Years</div>
+      <div class="tech-exp">4+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
     <div class="tech-card" style="--fill:85%">
       <i class="fa-solid fa-database tech-icon"></i>
       <div class="tech-name">SQL</div>
+      <div class="tech-exp">5+ Years</div>
+      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
+    </div>
+    <div class="tech-card" style="--fill:80%">
+      <i class="fa-solid fa-layer-group tech-icon"></i>
+      <div class="tech-name">Delta Lake</div>
       <div class="tech-exp">4+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
     <div class="tech-card" style="--fill:70%">
-      <i class="fa-solid fa-layer-group tech-icon"></i>
-      <div class="tech-name">Delta Lake</div>
+      <i class="fa-solid fa-table tech-icon"></i>
+      <div class="tech-name">Delta Live Tables</div>
       <div class="tech-exp">3+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
-    <div class="tech-card" style="--fill:55%">
-      <i class="fa-solid fa-table tech-icon"></i>
-      <div class="tech-name">Delta Live Tables</div>
-      <div class="tech-exp">2+ Years</div>
-      <div class="tech-bar"><div class="tech-bar-fill"></div></div>
-    </div>
-    <div class="tech-card" style="--fill:55%">
+    <div class="tech-card" style="--fill:70%">
       <i class="fa-solid fa-shield-halved tech-icon"></i>
       <div class="tech-name">Unity Catalog</div>
-      <div class="tech-exp">2+ Years</div>
+      <div class="tech-exp">3+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
-    <div class="tech-card" style="--fill:55%">
+    <div class="tech-card" style="--fill:70%">
       <i class="fa-solid fa-stream tech-icon"></i>
       <div class="tech-name">Auto Loader</div>
-      <div class="tech-exp">2+ Years</div>
+      <div class="tech-exp">3+ Years</div>
       <div class="tech-bar"><div class="tech-bar-fill"></div></div>
     </div>
   </div>
@@ -1203,7 +1190,7 @@ footer {
       <div class="arch-node">
         <div class="arch-icon"><i class="fa-solid fa-database"></i></div>
         <div class="arch-label">Sources</div>
-        <div class="arch-sub">APIs<br>SQL DB<br>Files</div>
+        <div class="arch-sub">WebSockets<br>APIs<br>SQL DB</div>
       </div>
       <div class="arch-connector">
         <div class="arch-line"></div>
@@ -1239,7 +1226,7 @@ footer {
       <div class="arch-node">
         <div class="arch-icon"><i class="fa-solid fa-chart-bar"></i></div>
         <div class="arch-label">Analytics</div>
-        <div class="arch-sub">Synapse<br>Power BI</div>
+        <div class="arch-sub">SQL Warehouse<br>Power BI</div>
       </div>
     </div>
   </div>
@@ -1258,10 +1245,10 @@ footer {
         <div class="layer-badge bronze-txt">Bronze Layer</div>
         <div class="layer-title">Raw Ingestion</div>
         <ul class="layer-items">
-          <li>APIs, SQL DB, CSV/JSON Files</li>
-          <li>Raw JSON, CSV, Parquet formats</li>
-          <li>No transformation applied</li>
-          <li>Direct source ingestion via ADF</li>
+          <li>Tick feeds, WebSockets & APIs</li>
+          <li>Auto Loader streaming ingestion</li>
+          <li>Schema inference & evolution</li>
+          <li>Immutable raw audit data</li>
         </ul>
       </div>
       <div class="pipeline-arrow">
@@ -1271,10 +1258,10 @@ footer {
         <div class="layer-badge silver-txt">Silver Layer</div>
         <div class="layer-title">Transformed Data</div>
         <ul class="layer-items">
-          <li>Standardized Parquet / Delta</li>
-          <li>Null handling & deduplication</li>
-          <li>SCD Type-2 historical tracking</li>
-          <li>Schema validation enforced</li>
+          <li>Standardized Delta tables</li>
+          <li>DLT quality expectations</li>
+          <li>SCD Type-2 stateful merge</li>
+          <li>Deduplication & normalization</li>
         </ul>
       </div>
       <div class="pipeline-arrow">
@@ -1284,9 +1271,9 @@ footer {
         <div class="layer-badge gold-txt">Gold Layer</div>
         <div class="layer-title">Analytics Ready</div>
         <ul class="layer-items">
-          <li>Aggregated BI-ready datasets</li>
-          <li>Denormalized reporting tables</li>
-          <li>Z-Ordering & partitioned Delta</li>
+          <li>OHLCV & metric aggregates</li>
+          <li>Databricks SQL Warehouses</li>
+          <li>Z-Ordering & OPTIMIZE tuned</li>
           <li>Unity Catalog access control</li>
         </ul>
       </div>
@@ -1303,41 +1290,66 @@ footer {
       <h2 class="section-title">Enterprise Case Studies</h2>
     </div>
     <div class="projects-grid">
+      <!-- Interstate.io -->
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="project-title">Interstate.io</div>
+        <div class="project-org">Real-Time Trading Lakehouse</div>
+        <ul class="project-items">
+          <li>Architected low-latency Medallion Lakehouse on Databricks for streaming order books</li>
+          <li>Built Structured Streaming pipelines using Auto Loader for JSON tick feeds</li>
+          <li>Engineered SCD Type-2 stateful balances using PySpark and Delta MERGE</li>
+          <li>Optimized performance using Z-Ordering and OPTIMIZE, cutting latency by 40%</li>
+          <li>Enforced data governance and transaction auditability via Unity Catalog</li>
+          <li>Automated data quality assertions via Delta Live Tables (DLT) Expectations</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Databricks</span>
+          <span class="tag">Auto Loader</span>
+          <span class="tag">Unity Catalog</span>
+          <span class="tag">Delta Lake</span>
+        </div>
+      </div>
+
+      <!-- MGM Resorts -->
       <div class="project-card">
         <div class="project-icon"><i class="fa-solid fa-dice"></i></div>
         <div class="project-title">MGM Resorts</div>
         <div class="project-org">Azure Data Platform</div>
         <ul class="project-items">
-          <li>Designed Medallion Architecture for scalable enterprise analytics</li>
-          <li>Developed ETL pipelines using Azure Data Factory</li>
-          <li>Processed large-scale datasets with Databricks & PySpark</li>
-          <li>Optimized Delta Lake using partitioning and Z-Ordering</li>
-          <li>Implemented Unity Catalog for secure data governance</li>
-          <li>Developed Delta Live Tables transformation pipelines</li>
+          <li>Designed Medallion Architecture for enterprise hospitality analytics[cite: 1]</li>
+          <li>Developed scalable ETL/ELT pipelines using Azure Data Factory and PySpark[cite: 1]</li>
+          <li>Processed heterogeneous data from AS/400, SQL Server, and Adobe[cite: 1]</li>
+          <li>Optimized Delta Lake tables via partitioning, Z-Ordering, and OPTIMIZE[cite: 1]</li>
+          <li>Implemented automated Python data validation frameworks across layers[cite: 1]</li>
+          <li>Orchestrated seamless integration between ADLS Gen2 and Synapse[cite: 1]</li>
         </ul>
         <div class="tags">
           <span class="tag">Databricks</span>
           <span class="tag">ADF</span>
-          <span class="tag">Delta Lake</span>
-          <span class="tag">Unity Catalog</span>
+          <span class="tag">AS/400</span>
+          <span class="tag">Synapse</span>
         </div>
       </div>
+
+      <!-- Lakeside Hospital -->
       <div class="project-card">
         <div class="project-icon"><i class="fa-solid fa-hospital"></i></div>
         <div class="project-title">Lakeside Hospital</div>
         <div class="project-org">Healthcare RCM Platform</div>
         <ul class="project-items">
-          <li>Architected Azure Data Lake on ADLS Gen2</li>
-          <li>Built metadata-driven ETL pipelines for clinical data</li>
-          <li>Developed PySpark transformations for complex datasets</li>
-          <li>Implemented SCD Type-2 using Delta Lake for history</li>
-          <li>Designed dimensional models for analytics reporting</li>
+          <li>Architected Azure Data Lake on ADLS Gen2 for multi-stream healthcare data[cite: 1]</li>
+          <li>Built metadata-driven ADF pipelines ingesting APIs and SQL sources[cite: 1]</li>
+          <li>Developed PySpark and Spark SQL transformations for EMR/Claims[cite: 1]</li>
+          <li>Implemented Common Data Model (CDM) and SCD Type-2 MERGE logic[cite: 1]</li>
+          <li>Designed Star Schema dimensional Gold models for revenue KPIs[cite: 1]</li>
+          <li>Secured pipelines with Azure Key Vault and Unity Catalog access controls[cite: 1]</li>
         </ul>
         <div class="tags">
           <span class="tag">ADLS Gen2</span>
           <span class="tag">PySpark</span>
           <span class="tag">SCD Type-2</span>
-          <span class="tag">Synapse</span>
+          <span class="tag">Delta Lake</span>
         </div>
       </div>
     </div>
@@ -1355,25 +1367,33 @@ footer {
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-content">
+        <div class="tl-role">Senior Azure Data Engineer (Freelance / Contract)</div>
+        <div class="tl-company">Interstate (interstate.io)</div>
+        <div class="tl-period">Oct 2025 — Jul 2026 · 10 months</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
         <div class="tl-role">Azure Data Engineer</div>
-        <div class="tl-company">Cognizant Technology Solutions</div>
-        <div class="tl-period">Oct 2024 — Aug 2025 · 10 months</div>
+        <div class="tl-company">Cognizant Technology Solutions[cite: 1]</div>
+        <div class="tl-period">Oct 2024 — Aug 2025 · 11 months[cite: 1]</div>
       </div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-content">
         <div class="tl-role">Data Engineer</div>
-        <div class="tl-company">Pentagon Global Solutions</div>
-        <div class="tl-period">Feb 2021 — Oct 2024 · 3 years 8 months</div>
+        <div class="tl-company">Pentagon Global Solutions[cite: 1]</div>
+        <div class="tl-period">Feb 2021 — Oct 2024 · 3 years 9 months[cite: 1]</div>
       </div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <div class="tl-content">
-        <div class="tl-role">Engineer</div>
-        <div class="tl-company">Quess Corp</div>
-        <div class="tl-period">Aug 2020 — Jan 2021 · 6 months</div>
+        <div class="tl-role">Jio Engineer</div>
+        <div class="tl-company">Quess Corp Limited[cite: 1]</div>
+        <div class="tl-period">Aug 2020 — Jan 2021 · 6 months[cite: 1]</div>
       </div>
     </div>
   </div>
@@ -1391,17 +1411,17 @@ footer {
       <div class="cert-card">
         <div class="cert-badge">☁️</div>
         <div>
-          <div class="cert-name">Azure Data Engineer Associate</div>
-          <div class="cert-issuer">Microsoft · Azure</div>
-          <div class="cert-code">DP-203</div>
+          <div class="cert-name">Azure Data Engineer Associate[cite: 1]</div>
+          <div class="cert-issuer">Microsoft · Azure[cite: 1]</div>
+          <div class="cert-code">DP-203[cite: 1]</div>
         </div>
       </div>
       <div class="cert-card">
         <div class="cert-badge">🔧</div>
         <div>
-          <div class="cert-name">Azure Administrator Associate</div>
-          <div class="cert-issuer">Microsoft · Azure</div>
-          <div class="cert-code">AZ-104</div>
+          <div class="cert-name">Azure Administrator Associate[cite: 1]</div>
+          <div class="cert-issuer">Microsoft · Azure[cite: 1]</div>
+          <div class="cert-code">AZ-104[cite: 1]</div>
         </div>
       </div>
     </div>
@@ -1414,13 +1434,13 @@ footer {
   <h2 class="contact-heading">Build something <span>incredible</span></h2>
   <p class="contact-sub">Open to Azure Data Engineer roles and cloud data platform projects. Let's engineer the future.</p>
   <div class="contact-links">
-    <a href="mailto:shaik.unoos97@gmail.com" class="contact-link">
+    <a href="mailto:shaikunoos07@gmail.com" class="contact-link">
       <i class="fa-solid fa-envelope"></i>
-      shaik.unoos97@gmail.com
+      shaikunoos07@gmail.com
     </a>
     <a href="tel:+918686877343" class="contact-link">
       <i class="fa-solid fa-phone"></i>
-      +91 86868 77343
+      +91 89853 35321
     </a>
     <a href="https://www.linkedin.com/in/unoos7" target="_blank" class="contact-link">
       <i class="fa-brands fa-linkedin"></i>
@@ -1433,7 +1453,7 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Shaik Unoos // Azure Data Engineer</div>
-  <div class="footer-copy">© 2025 · Built with precision</div>
+  <div class="footer-copy">© 2026 · Built with precision</div>
 </footer>
 
 </div><!-- /wrapper -->
@@ -1475,15 +1495,12 @@ function drawBg() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  const t = Date.now() * 0.001;
-
   nodes.forEach(n => {
     n.x += n.vx; n.y += n.vy;
     n.pulse += 0.02;
     if (n.x < 0 || n.x > W) n.vx *= -1;
     if (n.y < 0 || n.y > H) n.vy *= -1;
 
-    // Mouse attraction
     const dx = mouse.x - n.x, dy = mouse.y - n.y;
     const dist = Math.sqrt(dx*dx + dy*dy);
     if (dist < 150) {
@@ -1492,7 +1509,6 @@ function drawBg() {
     }
   });
 
-  // Draw connections
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i+1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j];
@@ -1510,7 +1526,6 @@ function drawBg() {
     }
   }
 
-  // Draw nodes
   nodes.forEach(n => {
     const glow = (Math.sin(n.pulse) + 1) * 0.5;
     ctx.beginPath();
@@ -1569,7 +1584,6 @@ const io = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
 
-      // Counter
       if (entry.target.dataset.target) {
         animateCounter(entry.target, parseInt(entry.target.dataset.target));
       }
@@ -1579,12 +1593,10 @@ const io = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal, .tech-card, .project-card, .cert-card, .tl-item, .stat [data-target]').forEach(el => io.observe(el));
 
-// Stagger tech cards
 document.querySelectorAll('.tech-card').forEach((card, i) => {
   card.style.transitionDelay = (i * 0.06) + 's';
 });
 
-// Stagger project cards
 document.querySelectorAll('.project-card').forEach((card, i) => {
   card.style.transitionDelay = (i * 0.15) + 's';
 });
